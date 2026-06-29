@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Boda de Juan Jesús y María del Mar – Iglesia de los Santos Mártires Ciriaco y Paula, 12h. Celebración en Cortijo La Zafra. Confirma tu asistencia." />
+  <meta name="keywords" content="boda, Juan Jesús, María del Mar, Santos Mártires, Cortijo La Zafra, invitados" />
+  <meta property="og:title" content="Boda Juan Jesús & María del Mar" />
+  <meta property="og:description" content="Nos casamos. Únete a nosotros en este día tan especial." />
+  <title>Boda Juan Jesús & María del Mar</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Lato (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --forest:   #2D4A2D;   /* deep olive-green – primary */
+      --sage:     #6A8C5A;   /* mid sage */
+      --sage-lt:  #C5D5B5;   /* pale sage tint */
+      --blush:    #C8403A;   /* warm wedding-red accent */
+      --blush-dk: #962E29;
+      --cream:    #FAF6F0;
+      --parch:    #F2EBE0;
+      --ink:      #1E1E1E;
+      --mist:     #EFEFEA;
+      --gold:     #B89A5A;
+
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-script:  'Great Vibes', cursive;
+      --ff-body:    'Lato', sans-serif;
+
+      --radius: 2px;
+      --transition: 0.35s ease;
+    }
+
+    /* ─── RESET & BASE ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── SKIP LINK (accessibility) ─────────────────────── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--forest); color: #fff;
+      padding: 0.5rem 1rem; border-radius: var(--radius);
+      font-family: var(--ff-body); font-size: 0.9rem;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 900;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled {
+      background: rgba(250,246,240,0.96);
+      box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo {
+      font-family: var(--ff-script);
+      font-size: 1.9rem;
+      color: var(--forest);
+      letter-spacing: 0.02em;
+      transition: color var(--transition);
+    }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--ff-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--forest);
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--blush);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover::after,
+    .nav-links a:focus::after { width: 100%; }
+    .nav-links a:focus { outline: 2px solid var(--blush); outline-offset: 3px; border-radius: 1px; }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 4px; z-index: 1000;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--forest);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+      background: var(--forest);
+    }
+
+    /* Botanical SVG pattern layer */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(106,140,90,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 10% 100%, rgba(45,74,45,0.5) 0%, transparent 60%);
+      z-index: 0;
+    }
+
+    /* Decorative leaf rings (CSS-only) */
+    .hero-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(197,213,181,0.18);
+      pointer-events: none;
+      animation: slowPulse 8s ease-in-out infinite;
+    }
+    .hero-ring:nth-child(1) { width: 340px; height: 340px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-ring:nth-child(2) { width: 560px; height: 560px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1.5s; }
+    .hero-ring:nth-child(3) { width: 780px; height: 780px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 3s; }
+    @keyframes slowPulse { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-eyebrow {
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage-lt);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    .hero-ampersand {
+      font-family: var(--ff-script);
+      font-size: clamp(4.5rem, 14vw, 9rem);
+      color: var(--blush);
+      line-height: 1;
+      display: block;
+      margin: 0.2rem 0;
+      animation: fadeUp 1s 0.5s both;
+    }
+
+    .hero-names {
+      font-family: var(--ff-display);
+      font-weight: 300;
+      font-size: clamp(1.6rem, 5.5vw, 3.2rem);
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      animation: fadeUp 1s 0.35s both;
+    }
+
+    .hero-date {
+      margin-top: 2rem;
+      font-family: var(--ff-display);
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      font-style: italic;
+      color: var(--sage-lt);
+      animation: fadeUp 1s 0.65s both;
+    }
+
+    .hero-divider {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 1.8rem auto;
+      animation: fadeUp 1s 0.8s both;
+    }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 2.4rem;
+      background: var(--blush);
+      color: #fff;
+      font-family: var(--ff-body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      animation: fadeUp 1s 0.95s both;
+    }
+    .hero-cta:hover { background: var(--blush-dk); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,64,58,0.35); }
+    .hero-cta:focus { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 1;
+      animation: bounce 2s infinite;
+    }
+    .scroll-indicator span {
+      display: block; width: 1px; height: 50px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      margin: 0 auto;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTIONS COMMON ────────────────────────────────── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .container-sm { max-width: 680px; margin: 0 auto; }
+    .container-wide { max-width: 1140px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--ff-body);
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--ff-display);
+      font-weight: 300;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--forest);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--blush); }
+    .section-body {
+      font-size: 1rem; color: #4a4a4a; line-height: 1.8;
+    }
+    .text-center { text-align: center; }
+    .gold-rule {
+      width: 50px; height: 1px;
+      background: var(--gold);
+      margin: 1.2rem auto;
+    }
+
+    /* ─── COUNTDOWN ──────────────────────────────────────── */
+    #countdown { background: var(--parch); }
+    .countdown-grid {
+      display: flex; gap: 1rem; justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .count-box {
+      background: var(--forest);
+      color: var(--cream);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.8rem;
+      text-align: center;
+      min-width: 100px;
+    }
+    .count-num {
+      font-family: var(--ff-display);
+      font-size: 2.8rem;
+      font-weight: 300;
+      line-height: 1;
+      display: block;
+    }
+    .count-label {
+      font-family: var(--ff-body);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage-lt);
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    /* ─── EVENTO ─────────────────────────────────────────── */
+    #evento { background: var(--cream); }
+    .evento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .evento-card {
+      background: var(--parch);
+      border-left: 3px solid var(--blush);
+      padding: 2rem 1.8rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .evento-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(45,74,45,0.1); }
+    .evento-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+      display: block;
+    }
+    .evento-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+    .evento-card p, .evento-card address {
+      font-size: 0.92rem;
+      color: #555;
+      font-style: normal;
+      line-height: 1.7;
+    }
+    .evento-card .tag {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.3rem 0.8rem;
+      background: var(--forest);
+      color: var(--cream);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 20px;
+    }
+    .map-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blush);
+      letter-spacing: 0.05em;
+      transition: gap var(--transition);
+    }
+    .map-link:hover { gap: 0.6rem; }
+    .map-link:focus { outline: 2px solid var(--blush); outline-offset: 2px; border-radius: 1px; }
+
+    /* ─── AUTOBUSES ──────────────────────────────────────── */
+    #autobuses { background: var(--forest); color: var(--cream); }
+    #autobuses .section-label { color: var(--sage-lt); }
+    #autobuses .section-title { color: var(--cream); }
+    #autobuses .gold-rule { background: var(--gold); }
+    .bus-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(197,213,181,0.2);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      text-align: center;
+    }
+    .bus-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .bus-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      color: var(--sage-lt);
+    }
+    .bus-card p { font-size: 0.92rem; color: rgba(250,246,240,0.75); line-height: 1.7; }
+    .bus-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 20px;
+    }
+    .bus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+
+    .notice-box {
+      margin-top: 2.5rem;
+      padding: 1.5rem 2rem;
+      background: rgba(184,154,90,0.15);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.92rem;
+      color: rgba(250,246,240,0.85);
+      line-height: 1.7;
+    }
+    .notice-box strong { color: var(--gold); }
+
+    /* ─── GALLERY ────────────────────────────────────────── */
+    #galeria { background: var(--parch); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--radius);
+      position: relative;
+      cursor: pointer;
+      background: var(--sage-lt);
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 3; }
+
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.6rem 0.9rem;
+      background: linear-gradient(to top, rgba(30,30,30,0.65), transparent);
+      color: #fff;
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 0.92rem;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .gallery-item:hover .gallery-caption,
+    .gallery-item:focus .gallery-caption { opacity: 1; }
+    .gallery-placeholder span { font-size: 1.8rem; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(30,30,30,0.95);
+      display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-inner {
+      max-width: 800px; width: 100%;
+      text-align: center;
+      color: var(--cream);
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: var(--cream);
+      font-size: 1.8rem; cursor: pointer; line-height: 1;
+    }
+    .lightbox-text {
+      font-family: var(--ff-display);
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-top: 1.2rem;
+    }
+
+    /* ─── REGALO ─────────────────────────────────────────── */
+    #regalo { background: var(--forest); color: var(--cream); }
+    #regalo .section-label { color: var(--sage-lt); }
+    #regalo .section-title { color: var(--cream); }
+    #regalo .gold-rule { background: var(--gold); }
+
+    .regalo-card {
+      max-width: 560px; margin: 2.5rem auto 0;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(197,213,181,0.2);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .regalo-icon { font-size: 2.8rem; display: block; margin-bottom: 1.2rem; }
+    .regalo-poem {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(250,246,240,0.85);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+    .iban-box {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(184,154,90,0.4);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .iban-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.3rem;
+      text-align: left;
+    }
+    .iban-number {
+      font-family: 'Courier New', monospace;
+      font-size: 1.05rem;
+      color: var(--cream);
+      letter-spacing: 0.12em;
+      text-align: left;
+    }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--gold); color: var(--forest); }
+    .copy-btn:focus { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .copy-btn.copied { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .regalo-note {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      color: rgba(250,246,240,0.5);
+      line-height: 1.7;
+    }
+
+    /* ─── CONFIRMACIÓN / FORMULARIO ─────────────────────── */
+    #confirmar { background: var(--cream); }
+    .confirm-wrap { max-width: 640px; margin: 0 auto; text-align: center; }
+
+    .wedding-form {
+      margin-top: 2.5rem;
+      background: var(--parch);
+      border-radius: var(--radius);
+      padding: 2.5rem 2.5rem 2rem;
+      text-align: left;
+      box-shadow: 0 4px 24px rgba(45,74,45,0.07);
+    }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-group label {
+      display: block;
+      font-family: var(--ff-body);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--forest); margin-bottom: 0.45rem;
+    }
+    .form-group label .req { color: var(--blush); margin-left: 2px; }
+    .form-group input[type="text"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 0.75rem 1rem;
+      border: 1.5px solid #D8D0C4; border-radius: var(--radius);
+      background: #fff; font-family: var(--ff-body);
+      font-size: 0.95rem; color: var(--ink);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group input[type="text"]:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none; border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(106,140,90,0.15);
+    }
+    .form-group input[type="text"]::placeholder,
+    .form-group textarea::placeholder { color: #bbb; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: ''; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 5px solid transparent; border-right: 5px solid transparent;
+      border-top: 6px solid var(--forest); pointer-events: none;
+    }
+
+    .radio-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.2rem; }
+    .radio-option { position: relative; }
+    .radio-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .radio-option label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid #D8D0C4; border-radius: 30px;
+      background: #fff; font-size: 0.82rem; font-weight: 400;
+      letter-spacing: 0.04em; text-transform: none;
+      color: #555; cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), color var(--transition);
+      user-select: none;
+    }
+    .radio-option input[type="radio"]:checked + label {
+      border-color: var(--forest); background: var(--forest); color: var(--cream);
+    }
+    .radio-option input[type="radio"]:focus + label { outline: 2px solid var(--blush); outline-offset: 2px; }
+
+    .form-divider { border: none; border-top: 1px solid #E2D9CE; margin: 1.8rem 0; }
+    .form-section-title {
+      font-family: var(--ff-display); font-size: 1.05rem; font-weight: 400;
+      color: var(--forest); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .form-section-title span { font-size: 1.2rem; }
+
+    .confirm-btn {
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      width: 100%; padding: 1rem 2rem;
+      background: var(--blush); color: #fff;
+      font-family: var(--ff-body); font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      border-radius: var(--radius); margin-top: 1.8rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      border: none; cursor: pointer;
+    }
+    .confirm-btn:hover { background: var(--blush-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,64,58,0.35); }
+    .confirm-btn:focus { outline: 2px solid var(--forest); outline-offset: 3px; }
+    .confirm-btn:disabled { background: #ccc; transform: none; box-shadow: none; cursor: not-allowed; }
+    .confirm-note { margin-top: 1.1rem; font-size: 0.8rem; color: #999; text-align: center; }
+
+    .form-group input.error,
+    .form-group textarea.error,
+    .form-group select.error { border-color: var(--blush); box-shadow: 0 0 0 3px rgba(200,64,58,0.12); }
+    .error-msg { display: none; font-size: 0.75rem; color: var(--blush); margin-top: 0.3rem; font-weight: 600; }
+    .error-msg.visible { display: block; }
+
+    .form-success {
+      display: none; text-align: center; padding: 3rem 2rem;
+      background: var(--parch); border-radius: var(--radius);
+      margin-top: 2.5rem; box-shadow: 0 4px 24px rgba(45,74,45,0.07);
+    }
+    .form-success.visible { display: block; }
+    .success-icon { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+    .form-success h3 {
+      font-family: var(--ff-display); font-size: 1.8rem; font-weight: 300;
+      color: var(--forest); margin-bottom: 0.5rem;
+    }
+    .form-success p { font-size: 0.95rem; color: #666; line-height: 1.7; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--forest);
+      color: rgba(250,246,240,0.6);
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .footer-script {
+      font-family: var(--ff-script);
+      font-size: 2.8rem;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    footer p { font-size: 0.8rem; line-height: 1.8; }
+    footer .gold { color: var(--gold); }
+
+    /* ─── REVEAL ANIMATION ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE ─────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav { padding: 1rem 1.2rem; }
+      .nav-links {
+        position: fixed; inset: 0; top: 0;
+        flex-direction: column; justify-content: center; align-items: center;
+        gap: 2rem;
+        background: var(--forest);
+        transform: translateX(100%);
+        transition: transform var(--transition);
+        z-index: 800;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { color: var(--cream); font-size: 1rem; }
+      .nav-toggle { display: flex; position: relative; z-index: 1000; }
+
+      section { padding: 4rem 1.2rem; }
+
+      .evento-grid { grid-template-columns: 1fr; }
+      .bus-grid    { grid-template-columns: 1fr; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 2; }
+
+      .count-box { min-width: 70px; padding: 1rem 1.1rem; }
+      .count-num { font-size: 2rem; }
+
+      .hero-ring:nth-child(2),
+      .hero-ring:nth-child(3) { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+<!-- ── NAV ─────────────────────────────────────────────── -->
+<nav class="nav" id="nav" role="navigation" aria-label="Navegación principal">
+  <a href="#home" class="nav-logo" aria-label="Inicio – Boda Juan Jesús & María del Mar">JJ & MM</a>
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navMenu" role="list">
+    <li><a href="#evento">La Boda</a></li>
+    <li><a href="#autobuses">Autobuses</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#regalo">Regalo</a></li>
+    <li><a href="#confirmar">Confirmar</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section id="home" class="hero" role="banner">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-ring" aria-hidden="true"></div>
+  <div class="hero-ring" aria-hidden="true"></div>
+  <div class="hero-ring" aria-hidden="true"></div>
+
+  <div class="hero-content" id="main-content">
+    <p class="hero-eyebrow">Nos casamos · Os esperamos</p>
+    <h1>
+      <span class="hero-names">Juan Jesús</span>
+      <span class="hero-ampersand">&amp;</span>
+      <span class="hero-names">María del Mar</span>
+    </h1>
+    <p class="hero-date">19 de diciembre de 2026 · Málaga, España</p>
+    <div class="hero-divider" aria-hidden="true"></div>
+    <a href="#confirmar" class="hero-cta" aria-label="Confirmar asistencia a la boda">
+      Confirmar asistencia
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ── COUNTDOWN ──────────────────────────────────────────── -->
+<section id="countdown" aria-label="Cuenta atrás para la boda">
+  <div class="container text-center reveal">
+    <p class="section-label">Faltan...</p>
+    <h2 class="section-title">La cuenta atrás <em>ha comenzado</em></h2>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <div class="countdown-grid" role="timer" aria-live="polite" aria-label="Tiempo restante para la boda">
+      <div class="count-box">
+        <span class="count-num" id="cd-days">–</span>
+        <span class="count-label">Días</span>
+      </div>
+      <div class="count-box">
+        <span class="count-num" id="cd-hours">–</span>
+        <span class="count-label">Horas</span>
+      </div>
+      <div class="count-box">
+        <span class="count-num" id="cd-mins">–</span>
+        <span class="count-label">Minutos</span>
+      </div>
+      <div class="count-box">
+        <span class="count-num" id="cd-secs">–</span>
+        <span class="count-label">Segundos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EVENTO ──────────────────────────────────────────────── -->
+<section id="evento" aria-labelledby="evento-title">
+  <div class="container reveal">
+    <p class="section-label text-center">El gran día</p>
+    <h2 class="section-title text-center" id="evento-title">Dónde y <em>cuándo</em></h2>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <p class="section-body text-center container-sm" style="margin:0 auto 1rem;">
+      Nos encantaría tenerte a nuestro lado para celebrar este día tan especial. Aquí tienes toda la información para que nada se te escape.
+    </p>
+
+    <div class="evento-grid">
+      <!-- Ceremonia -->
+      <article class="evento-card">
+        <span class="evento-icon" aria-hidden="true">⛪</span>
+        <h3>Ceremonia</h3>
+        <p>
+          Iglesia de los Santos Mártires<br>
+          <strong>Ciriaco y Paula</strong>
+        </p>
+        <address>
+          C/ de los Mártires, Málaga<br>
+          Málaga, España
+        </address>
+        <p style="margin-top:0.8rem;">
+          <strong>12:00 h</strong> — Las puertas abrirán a las 11:30 h. Os pedimos puntualidad para que podamos comenzar a tiempo.
+        </p>
+        <span class="tag">12:00 h</span>
+        <br/>
+        <a href="https://maps.google.com/?q=Iglesia+Santos+Martires+Ciriaco+Paula+Malaga" target="_blank" rel="noopener noreferrer" class="map-link" aria-label="Ver iglesia en Google Maps (abre en nueva pestaña)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en mapa →
+        </a>
+      </article>
+
+      <!-- Celebración -->
+      <article class="evento-card">
+        <span class="evento-icon" aria-hidden="true">🥂</span>
+        <h3>Celebración</h3>
+        <p>
+          <strong>Cortijo La Zafra</strong>
+        </p>
+        <address>
+          Zona rural de Málaga<br>
+          Málaga, España
+        </address>
+        <p style="margin-top:0.8rem;">
+          A continuación de la ceremonia disfrutaremos de una celebración llena de alegría, buena mesa y mucho cariño en el precioso Cortijo La Zafra.
+        </p>
+        <span class="tag">A continuación</span>
+        <br/>
+        <a href="https://maps.google.com/?q=Cortijo+La+Zafra+Malaga" target="_blank" rel="noopener noreferrer" class="map-link" aria-label="Ver cortijo en Google Maps (abre en nueva pestaña)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ver en mapa →
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── AUTOBUSES ───────────────────────────────────────────── -->
+<section id="autobuses" aria-labelledby="bus-title">
+  <div class="container reveal">
+    <p class="section-label text-center">Transporte</p>
+    <h2 class="section-title text-center" id="bus-title">Servicio de <em>autobuses</em></h2>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <p class="text-center" style="color:rgba(250,246,240,0.75); max-width:560px; margin:0 auto; font-size:0.95rem; line-height:1.8;">
+      Para que podáis disfrutar sin preocupaciones, hemos organizado autobús desde la iglesia hasta la finca, y vuelta desde la finca con varias paradas por la ciudad.
+    </p>
+
+    <div class="bus-grid">
+      <div class="bus-card">
+        <div class="bus-icon" aria-hidden="true">🚌</div>
+        <h3>Ida — Iglesia → Finca</h3>
+        <p>Salida desde la <strong>Iglesia de los Santos Mártires</strong> hasta el <strong>Cortijo La Zafra</strong>, justo al terminar la ceremonia. Sin esperas.</p>
+        <span class="bus-badge">Tras la ceremonia</span>
+      </div>
+      <div class="bus-card">
+        <div class="bus-icon" aria-hidden="true">🏙️</div>
+        <h3>Vuelta — Finca → Ciudad</h3>
+        <p>El autobús de vuelta saldrá desde el Cortijo La Zafra con <strong>varias paradas</strong> por Málaga. Los puntos exactos se confirmarán próximamente.</p>
+        <span class="bus-badge">Paradas por confirmar</span>
+      </div>
+    </div>
+
+    <div class="notice-box" role="note">
+      <strong>📋 Importante:</strong> Indica en el formulario de confirmación si usarás el autobús de vuelta, solo de ida (iglesia→finca), o ambos. Esto nos ayuda a organizar las plazas. Las paradas de vuelta se comunicarán en cuanto estén definidas.
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERÍA ─────────────────────────────────────────────── -->
+<section id="galeria" aria-labelledby="galeria-title">
+  <div class="container-wide reveal">
+    <div class="text-center">
+      <p class="section-label">Nuestra historia</p>
+      <h2 class="section-title" id="galeria-title">Momentos que <em>nos unieron</em></h2>
+      <div class="gold-rule" aria-hidden="true"></div>
+      <p class="section-body" style="max-width:500px;margin:0 auto 0.5rem;">
+        Pronto añadiremos nuestras fotos favoritas. Mientras tanto, ¡preparaos para bailar con nosotros!
+      </p>
+    </div>
+
+    <div class="gallery-grid" role="list" aria-label="Galería de fotos de la pareja">
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Nuestra primera foto juntos – en el restaurante">
+        <img src="foto-restaurante.jpg" alt="Juan Jesús y María del Mar en su primera foto juntos, en un restaurante" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:400px;" />
+        <div class="gallery-caption">Nuestra primera foto</div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Un paseo al atardecer">
+        <img src="foto-paseo.jpg" alt="La pareja paseando al atardecer en una pasarela de madera" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:190px;" />
+        <div class="gallery-caption">Un paseo especial</div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="La pedida de mano">
+        <img src="foto-pedida.jpg" alt="María del Mar mostrando el anillo de pedida en la playa" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:190px;" />
+        <div class="gallery-caption">La pedida 💍</div>
+      </div>
+      <div class="gallery-item" role="listitem" tabindex="0" aria-label="Nuestro sitio favorito">
+        <img src="foto-favorito.jpg" alt="La pareja junto a la Virgen en su sitio favorito" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:220px;" />
+        <div class="gallery-caption">Nuestro sitio favorito</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REGALO ──────────────────────────────────────────────── -->
+<section id="regalo" aria-labelledby="regalo-title">
+  <div class="container reveal">
+    <p class="section-label text-center">Lista de boda</p>
+    <h2 class="section-title text-center" id="regalo-title">El mejor regalo es <em>vuestra presencia</em></h2>
+    <div class="gold-rule" aria-hidden="true"></div>
+
+    <div class="regalo-card">
+      <span class="regalo-icon" aria-hidden="true">💛</span>
+      <p class="regalo-poem">
+        Vuestra compañía en este día<br>
+        es el regalo más grande que podéis darnos.<br>
+        Si aun así queréis hacernos un obsequio,<br>
+        con una pequeña aportación para nuestros sueños<br>
+        os lo agradeceríamos de todo corazón.
+      </p>
+
+      <div class="iban-box">
+        <div>
+          <span class="iban-label">Número de cuenta (IBAN)</span>
+          <span class="iban-number" id="ibanNumber">ES05 0182 4785 2002 0180 6595</span>
+        </div>
+        <button class="copy-btn" id="copyIban" aria-label="Copiar número de cuenta al portapapeles">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copiar
+        </button>
+      </div>
+      <p class="regalo-note">¡Gracias de antemano! Vuestro cariño hace este día aún más especial. 💐</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONFIRMACIÓN ────────────────────────────────────────── -->
+<section id="confirmar" aria-labelledby="confirm-title">
+  <div class="confirm-wrap reveal">
+    <p class="section-label text-center">Formulario de asistencia</p>
+    <h2 class="section-title text-center" id="confirm-title">¿Vendrás a <em>celebrarlo</em> con nosotros?</h2>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <p class="section-body text-center">
+      Confirma tu asistencia antes del <strong>30 de noviembre de 2026</strong>. Solo te llevará un minuto y nos ayudará a prepararlo todo con cariño.
+    </p>
+
+    <!-- Formulario -->
+    <div class="wedding-form" id="weddingForm" novalidate>
+
+      <!-- Datos personales -->
+      <p class="form-section-title"><span>👤</span> Tus datos</p>
+
+      <div class="form-group">
+        <label for="nombre">Nombre completo <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellidos" autocomplete="name" required aria-required="true" />
+        <p class="error-msg" id="nombre-error" role="alert">Por favor, introduce tu nombre completo.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="acompanante">Nombre del acompañante <span style="font-weight:400;color:#999;text-transform:none;letter-spacing:0;">(si viene contigo)</span></label>
+        <input type="text" id="acompanante" name="acompanante" placeholder="Nombre y apellidos de tu acompañante" autocomplete="off" />
+      </div>
+
+      <hr class="form-divider" aria-hidden="true" />
+
+      <!-- Alergias -->
+      <p class="form-section-title"><span>🍽️</span> Alergias e intolerancias</p>
+
+      <div class="form-group">
+        <label for="alergias">¿Tienes alguna alergia o intolerancia alimentaria?</label>
+        <textarea id="alergias" name="alergias" placeholder="Ej: sin gluten, alérgico a los frutos secos, vegetariano… Si no tienes ninguna, deja este campo vacío."></textarea>
+      </div>
+
+      <hr class="form-divider" aria-hidden="true" />
+
+      <!-- Autobús -->
+      <p class="form-section-title"><span>🚌</span> Servicio de autobús</p>
+
+      <div class="form-group">
+        <label>¿Usarás el autobús? <span class="req" aria-hidden="true">*</span></label>
+        <p style="font-size:0.82rem;color:#888;margin-bottom:0.7rem;line-height:1.6;">
+          🚌 <strong>Ida:</strong> Iglesia → Cortijo La Zafra (tras la ceremonia)<br>
+          🏙️ <strong>Vuelta:</strong> Cortijo La Zafra → varias paradas por Málaga (por confirmar)
+        </p>
+        <div class="radio-group" role="radiogroup" aria-required="true" aria-describedby="bus-error">
+          <div class="radio-option">
+            <input type="radio" name="autobus" id="bus-no" value="no" />
+            <label for="bus-no"><span class="emoji">🚗</span> No, voy por mi cuenta</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="autobus" id="bus-ida" value="ida" />
+            <label for="bus-ida"><span class="emoji">➡️</span> Solo ida (Iglesia → Finca)</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="autobus" id="bus-vuelta" value="vuelta" />
+            <label for="bus-vuelta"><span class="emoji">⬅️</span> Solo vuelta (Finca → Málaga)</label>
+          </div>
+          <div class="radio-option">
+            <input type="radio" name="autobus" id="bus-ambos" value="ida-vuelta" />
+            <label for="bus-ambos"><span class="emoji">↔️</span> Ida y vuelta</label>
+          </div>
+        </div>
+        <p class="error-msg" id="bus-error" role="alert">Por favor, indica si usarás el autobús.</p>
+      </div>
+
+      <!-- Submit -->
+      <button type="button" class="confirm-btn" id="submitBtn" aria-label="Enviar confirmación de asistencia">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Confirmar asistencia
+      </button>
+      <p class="confirm-note">
+        Si tienes alguna duda escríbenos a <a href="mailto:bodajjmm@gmail.com" style="color:var(--blush);">bodajjmm@gmail.com</a>
+      </p>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div class="form-success" id="formSuccess" aria-live="polite" role="status">
+      <span class="success-icon" aria-hidden="true">💐</span>
+      <h3>¡Gracias, nos vemos en la boda!</h3>
+      <p>Hemos recibido tu confirmación. En cuanto tengamos los horarios del autobús te lo comunicaremos. ¡Estamos muy emocionados de celebrarlo contigo!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer role="contentinfo">
+  <span class="footer-script" aria-hidden="true">Juan Jesús & María del Mar</span>
+  <p>
+    Con todo nuestro amor · Málaga<br>
+    <span class="gold">——</span><br>
+    Diseñado con ilusión para vosotros
+  </p>
+</footer>
+
+<!-- ── LIGHTBOX ─────────────────────────────────────────────── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes" aria-hidden="true">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor">×</button>
+    <img id="lightboxImg" src="" alt="" style="max-width:100%;max-height:80vh;border-radius:2px;display:none;" />
+    <p class="lightbox-text" id="lightboxCap"></p>
+  </div>
+</div>
+
+<!-- ── JAVASCRIPT ──────────────────────────────────────────── -->
+<script>
+  /* ── NAV SCROLL ────────────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── HAMBURGER ─────────────────────────────────────────── */
+  const toggle = document.getElementById('navToggle');
+  const menu   = document.getElementById('navMenu');
+
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu.classList.toggle('open', !expanded);
+    document.body.style.overflow = expanded ? '' : 'hidden';
+  });
+
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── COUNTDOWN ─────────────────────────────────────────── */
+  // ⚠️ Update this date once confirmed:
+  const WEDDING_DATE = new Date('2026-12-19T12:00:00');
+
+  function updateCountdown() {
+    const now  = new Date();
+    const diff = WEDDING_DATE - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent  = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-mins').textContent  = '0';
+      document.getElementById('cd-secs').textContent  = '0';
+      return;
+    }
+
+    const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ── SCROLL REVEAL ─────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
+
+  /* ── GALLERY LIGHTBOX ──────────────────────────────────── */
+  const lightbox      = document.getElementById('lightbox');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxImg   = document.getElementById('lightboxImg');
+  const lightboxCap   = document.getElementById('lightboxCap');
+  const galleryItems  = document.querySelectorAll('.gallery-item');
+
+  function openLightbox(item) {
+    const img = item.querySelector('img');
+    const cap = item.querySelector('.gallery-caption');
+    if (img) { lightboxImg.src = img.src; lightboxImg.alt = img.alt; lightboxImg.style.display = 'block'; }
+    if (cap) lightboxCap.textContent = cap.textContent;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    lightboxClose.focus();
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+    document.body.style.overflow = '';
+  }
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => openLightbox(item));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); }
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* ── ACTIVE NAV LINK on scroll ─────────────────────────── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.removeAttribute('aria-current');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.setAttribute('aria-current', 'page');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+  /* ── COPY IBAN ─────────────────────────────────────────── */
+  const copyBtn = document.getElementById('copyIban');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const iban = document.getElementById('ibanNumber').textContent.replace(/\s/g, '');
+      navigator.clipboard.writeText(iban).then(() => {
+        copyBtn.classList.add('copied');
+        copyBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> ¡Copiado!';
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copiar';
+        }, 2500);
+      });
+    });
+  }
+
+  /* ── FORM VALIDATION & SUBMIT ──────────────────────────── */
+  const submitBtn   = document.getElementById('submitBtn');
+  const formEl      = document.getElementById('weddingForm');
+  const formSuccess = document.getElementById('formSuccess');
+
+  function showError(id)  { document.getElementById(id).classList.add('visible'); }
+  function hideError(id)  { document.getElementById(id).classList.remove('visible'); }
+  function markError(id)  { document.getElementById(id).classList.add('error'); }
+  function clearError(id) { document.getElementById(id).classList.remove('error'); }
+
+  document.getElementById('nombre').addEventListener('input', () => {
+    clearError('nombre'); hideError('nombre-error');
+  });
+
+  function validateForm() {
+    let valid = true;
+    const nombre = document.getElementById('nombre').value.trim();
+    if (!nombre) {
+      markError('nombre'); showError('nombre-error'); valid = false;
+    } else {
+      clearError('nombre'); hideError('nombre-error');
+    }
+    const busVal = document.querySelector('input[name="autobus"]:checked');
+    if (!busVal) {
+      showError('bus-error'); valid = false;
+    } else {
+      hideError('bus-error');
+    }
+    return valid;
+  }
+
+  submitBtn.addEventListener('click', () => {
+    if (!validateForm()) return;
+
+    const data = {
+      nombre:      document.getElementById('nombre').value.trim(),
+      acompanante: document.getElementById('acompanante').value.trim(),
+      alergias:    document.getElementById('alergias').value.trim(),
+      autobus:     document.querySelector('input[name="autobus"]:checked').value,
+      timestamp:   new Date().toLocaleString('es-ES')
+    };
+
+    // Log data (connect your own backend or email service here)
+    console.log('Confirmacion recibida:', data);
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Enviando…';
+
+    setTimeout(() => {
+      formEl.style.display = 'none';
+      formSuccess.classList.add('visible');
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 800);
+  });
+</script>
+
+</body>
+</html>
